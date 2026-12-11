@@ -147,7 +147,7 @@ async function loadCabangList() {
   `).join("");
 
   try {
-    const snap = await window.getDocs(window.collection(window.db, "kantorCabang"));
+    const snap = await window.getKantorCabangSnap();
     cabangData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderCabangList(cabangData);
   } catch(e) {

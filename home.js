@@ -208,8 +208,8 @@ async function loadStatCards() {
   const el = id => document.getElementById(id);
   try {
     const [cabangSnap, usersSnap] = await Promise.all([
-      window.getDocs(window.collection(window.db, "kantorCabang")),
-      window.getDocs(window.collection(window.db, "users"))
+      window.getKantorCabangSnap(),
+      window.getUsersAllSnap()
     ]);
 
     if (el("statCabang"))       el("statCabang").textContent       = cabangSnap.size;
@@ -225,7 +225,7 @@ async function loadCabangList() {
   const grid = document.getElementById("homeCabangGrid");
   if (!grid) return;
   try {
-    const snap = await window.getDocs(window.collection(window.db, "kantorCabang"));
+    const snap = await window.getKantorCabangSnap();
     if (snap.empty) {
       grid.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:20px 0;">Belum ada data cabang.</div>`;
       return;

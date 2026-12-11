@@ -893,3 +893,21 @@
     padding-bottom: 80px;
   }
 }
+
+/* ── FIX DETAIL: teks panjang tidak kepotong ── */
+.tab-row-label { max-width: 45%; overflow-wrap: anywhere; }
+.tab-row-value { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.cabang-detail-nama,
+.cabang-detail-pt { overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .cabang-detail-wrapper { overscroll-behavior: contain; }
+  .cabang-detail-header-top { align-items: flex-start; }
+  .cabang-detail-nama {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cabang-detail-pt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cabang-detail-actions { flex-direction: column; }
+  .cabang-edit-btn, .cabang-hapus-btn { justify-content: center; min-height: 34px; }
+  .cabang-tab-body { padding-bottom: calc(120px + var(--safe-bottom)); }
+  .add-footer { padding-bottom: calc(80px + var(--safe-bottom)); }
+}

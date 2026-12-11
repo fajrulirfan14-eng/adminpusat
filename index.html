@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- PWA Meta -->
 <meta name="theme-color" content="#C9A67B">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,8 +43,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
 </head>
 <body>
@@ -1311,15 +1314,15 @@
 </div>
 <script type="module" src="index.js"></script>
 <script type="module" src="home.js"></script>
-<script src="homechart.js"></script>
+<script defer src="homechart.js"></script>
 <script type="module" src="cabang.js"></script>
 <script type="module" src="pembelian.js"></script>
 <script type="module" src="customer.js"></script>
 <script type="module" src="laporan.js"></script>
 <script type="module" src="laporanbahanbaku.js"></script>
-<script src="laporanrincian.js"></script>
-<script src="laporanaudit.js"></script>
-<script src="laporanneracasaldo.js"></script>
+<script defer src="laporanrincian.js"></script>
+<script defer src="laporanaudit.js"></script>
+<script defer src="laporanneracasaldo.js"></script>
 <script type="module" src="akun.js"></script>
 <script type="module" src="profil.js"></script>
 <script type="module" src="peraturan.js"></script>
@@ -1328,9 +1331,9 @@
 <script type="module" src="perjanjianmitra.js"></script>
 <script type="module" src="perjanjianekuitas.js"></script>
 <script type="module" src="billing.js"></script>
-<script src="indexdb.js"></script>
-<script src="map.js"></script>
-<script src="crop.js"></script>
+<script defer src="indexdb.js"></script>
+<script defer src="map.js"></script>
+<script defer src="crop.js"></script>
 
 </body>
 </html>

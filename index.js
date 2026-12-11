@@ -73,6 +73,30 @@ window.storage         = storage;
 window.storageRef      = storageRef;
 window.uploadBytes     = uploadBytes;
 window.getDownloadURL  = getDownloadURL;
+
+// ── CACHE BACA FIRESTORE (kantorCabang & users) ──
+// Dipakai bareng home/cabang/customer/pembelian biar nggak fetch ulang tiap pindah halaman.
+// Otomatis dibuang tiap ada tulis (addDoc/updateDoc/setDoc/deleteDoc), tombol reload, atau lewat 5 menit.
+const _docsCache = {};
+const DOCS_CACHE_TTL = 5 * 60 * 1000;
+function _cachedSnap(key, loader) {
+  const c = _docsCache[key];
+  if (c && Date.now() - c.t < DOCS_CACHE_TTL) return c.promise;
+  const promise = loader();
+  _docsCache[key] = { t: Date.now(), promise };
+  promise.catch(() => { if (_docsCache[key]?.promise === promise) delete _docsCache[key]; });
+  return promise;
+}
+window.getKantorCabangSnap = () => _cachedSnap("kantorCabang", () => getDocs(collection(db, "kantorCabang")));
+window.getUsersAllSnap     = () => _cachedSnap("usersAll",     () => getDocs(collection(db, "users")));
+window.invalidateDocsCache = () => { for (const k in _docsCache) delete _docsCache[k]; };
+["addDoc", "updateDoc", "setDoc", "deleteDoc"].forEach(n => {
+  const orig = window[n];
+  window[n] = async (...args) => {
+    try { return await orig(...args); }
+    finally { window.invalidateDocsCache(); }
+  };
+});
 window.deleteObject    = deleteObject;
 window.currentUser     = null;
 window.reauthenticateWithCredential = reauthenticateWithCredential;
@@ -166,6 +190,17 @@ function initBottomNavScrollHide() {
   if (!bottomNav) return;
 
   let lastY = 0;
+  window.pusatShowBottomNav = function () {
+    bottomNav.classList.remove("bottomnav-auto-hide");
+    lastY = 0;
+  };
+  // tap di area bawah layar → munculin nav (buat halaman yang nggak bisa discroll)
+  document.addEventListener("touchstart", e => {
+    const y = e.touches?.[0]?.clientY ?? 0;
+    if (bottomNav.classList.contains("bottomnav-auto-hide") && y > window.innerHeight - 90) {
+      window.pusatShowBottomNav();
+    }
+  }, { passive: true });
   document.addEventListener("scroll", e => {
     const el = e.target;
     const y  = (el === document ? window.scrollY : el.scrollTop) || 0;
@@ -207,6 +242,7 @@ window.pusatConsumeEditGuard = function (key) {
 };
 window.addEventListener("popstate", (e) => {
   const state = e.state;
+  window.pusatShowBottomNav?.();
 
   if (window._pusatEditGuardKey && (!state || state.pusatEditGuard !== window._pusatEditGuardKey)) {
     const cancelFn = window._pusatEditGuardClosers[window._pusatEditGuardKey];
@@ -241,6 +277,7 @@ window.addEventListener("popstate", (e) => {
   }
 });
 window.pusatPushDetailState = function(key) {
+  window.pusatShowBottomNav?.();
   if (window.innerWidth > 768) return;
   window._pusatOpenDetailKey = key;
   history.pushState({ pusatDetail: key }, "", "");
@@ -351,6 +388,7 @@ function initPullToRefresh() {
 
 // ── SHOW VIEW ──
 window.showView = function(viewName, fromPopState = false, forcePush = false) {
+  window.pusatShowBottomNav?.();
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   const target = document.getElementById(`view-${viewName}`);
   if (target) target.classList.add("active");
@@ -575,6 +613,7 @@ function initTopbar() {
   });
 
   document.getElementById("topbarReload")?.addEventListener("click", () => {
+    window.invalidateDocsCache?.();
     const view = localStorage.getItem("lastView");
     if (view === "home" && typeof window.onHomeReload === "function") {
       window.onHomeReload();

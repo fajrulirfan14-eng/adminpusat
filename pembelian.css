@@ -770,3 +770,10 @@
   .pbb-filter-status-btn { width: 100%; justify-content: space-between; }
   .pbb-filter-status-menu { width: 100%; left: 0; right: 0; }
 }
+
+
+/* ── FIX DETAIL ── */
+@media (max-width: 768px) {
+  .pbb-detail-wrapper { overscroll-behavior: contain; }
+  .pbb-body { padding-bottom: calc(120px + var(--safe-bottom)); }
+}

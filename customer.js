@@ -35,7 +35,7 @@ async function renderCustomerCabangList() {
     `).join("");
 
     try {
-      const snap = await window.getDocs(window.collection(window.db, "kantorCabang"));
+      const snap = await window.getKantorCabangSnap();
       window.cabangData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     } catch(e) {
       list.innerHTML = `<div class="customer-empty-msg">Gagal memuat data.</div>`;

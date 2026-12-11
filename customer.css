@@ -525,3 +525,17 @@
   color: var(--brand-primary);
   font-weight: 600;
 }
+
+/* ── FIX DETAIL: teks panjang tidak kepotong ── */
+.customer-detail-nama, .customer-detail-pt { overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+  .customer-detail-wrapper { overscroll-behavior: contain; }
+  .customer-detail-nama {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .customer-detail-pt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .customer-add-btn { flex-shrink: 0; white-space: nowrap; }
+  .customer-tabs { overflow-x: auto; scrollbar-width: none; }
+  .customer-tabs::-webkit-scrollbar { display: none; }
+  .customer-tab-body { padding-bottom: calc(120px + var(--safe-bottom)); }
+}

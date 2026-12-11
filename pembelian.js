@@ -29,7 +29,7 @@ async function pbbLoadCabangList() {
   listEl.innerHTML = `<div class="pbb-loading"><i class="fa-solid fa-spinner fa-spin"></i> Memuat...</div>`;
 
   try {
-    const snap = await window.getDocs(window.collection(window.db, "kantorCabang"));
+    const snap = await window.getKantorCabangSnap();
     pbbCabangData = [];
     snap.forEach(docSnap => pbbCabangData.push({ id: docSnap.id, ...docSnap.data() }));
     pbbRenderCabangList(pbbCabangData);

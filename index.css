@@ -437,3 +437,14 @@ html, body {
   .hamburger { display: none !important; }
   .bottom-nav { display: flex; }
 }
+
+/* ── FIX MOBILE: safe area & bottom nav ── */
+@media (max-width: 768px) {
+  .main-wrapper { padding-top: max(20px, var(--safe-top)); }
+  .bottom-nav {
+    height: calc(64px + var(--safe-bottom));
+    align-items: flex-start;
+  }
+  .bottom-nav-item { height: 64px; }
+  .view-scroll { padding-bottom: calc(80px + var(--safe-bottom)); }
+}

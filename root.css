@@ -28,6 +28,9 @@
   /* Border */
   --border-main:    rgba(176,138,92,0.15);
   --border-card:    rgba(138,98,52,0.15);
+  --border-sidebar: rgba(255,255,255,0.12);
+  --safe-bottom:    env(safe-area-inset-bottom, 0px);
+  --safe-top:       env(safe-area-inset-top, 0px);
 
   /* Shadow */
   --shadow-sm:      rgba(61,44,30,0.06);
